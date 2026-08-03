@@ -1,0 +1,13 @@
+acceptance:
+  compileall: required
+  nncf_import: required
+  quantization: required
+  fp_vs_int8_benchmark: required
+  rc2_headless: required
+  rc2_recording: required
+  recording_validation: required
+truthfulness:
+  model_stage: COCO BASELINE TEACHER
+  custom_model_trained: "NO"
+  manual_ground_truth: "NO"
+  int8_target: current COCO baseline OpenVINO IR

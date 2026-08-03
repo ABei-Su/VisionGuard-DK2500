@@ -1,0 +1,35 @@
+{
+  "serial": {
+    "by_id": "/dev/serial/by-id/usb-1a86_USB_Single_Serial_5A9B010507-if00",
+    "baud": 9600,
+    "data_bits": 8,
+    "stop_bits": 1,
+    "parity": "none",
+    "read_only": true,
+    "write_commands_enabled": false,
+    "protocol": "NMEA0183",
+    "serial_params": "9600 8N1"
+  },
+  "indoor_policy": {
+    "enabled": true,
+    "no_fix_no_risk": true,
+    "allow_map_demo": true,
+    "map_demo_not_gnss": true,
+    "manual_anchor": {
+      "x": 0.55,
+      "y": 0.42,
+      "label": "头盔演示位置"
+    }
+  },
+  "truthfulness": {
+    "no_fake_lat_lon": true,
+    "course_display_only": true,
+    "real_fix_requires_gga_fs_gt_0_or_rmc_status_a": true,
+    "gsv_visible_satellites_not_fix": true,
+    "no_pcas_casic_commands": true,
+    "no_auto_baud_change": true,
+    "no_auto_save_config": true,
+    "no_auto_start_or_factory_reset": true,
+    "no_firmware_upgrade": true
+  }
+}

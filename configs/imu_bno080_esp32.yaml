@@ -1,0 +1,18 @@
+imu_bridge:
+  board: ESP32-WROOM
+  firmware: firmware/esp32_bno080_bridge/esp32_bno080_bridge.ino
+  serial_baud: 115200
+  auto_detect: true
+  handshake:
+    ping: PING
+    expected: PONG,ESP32_BNO080_BRIDGE
+bno080_wiring:
+  vcc: ESP32 3V3
+  gnd: ESP32 GND
+  sda: ESP32 GPIO21
+  scl: ESP32 GPIO22
+  addresses: [0x4A, 0x4B]
+notes:
+  - DK-2500 reads IMU only through ESP32 USB serial.
+  - Do not scan BNO080 directly on DK-2500 I2C in Stage 4A.
+  - Do not use /dev/ttyUSB0 LiDAR as IMU.

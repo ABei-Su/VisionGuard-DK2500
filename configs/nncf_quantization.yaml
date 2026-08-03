@@ -1,0 +1,10 @@
+model: models/yolov8n_openvino_model/yolov8n.xml
+calibration_dir: dataset/calibration_v4
+output: models/yolov8n_openvino_int8_v4
+max_samples: 300
+input_size: 640
+devices:
+  - CPU
+  - NPU
+note: PTQ calibration images do not require detection labels.
+

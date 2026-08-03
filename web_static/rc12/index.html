@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VisionGuard RC12 头盔巡检指挥台</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div id="offlineBanner" class="offline" data-i18n="offline">API 暂时离线，正在显示最后一次仪表盘框架</div>
+  <div id="demoBanner" class="demo-banner">演示模式 DEMO | UI 显示覆盖，不改真实传感器数据 <button id="exitDemo" type="button">退出演示</button></div>
+  <div class="shell">
+    <aside class="nav">
+      <div class="brand"><span class="mark"></span><div><strong>VisionGuard</strong><small>RC12 头盔控制台</small></div></div>
+      <button id="langToggle" class="lang-toggle" type="button">EN</button>
+      <button id="demoToggle" class="lang-toggle demo-toggle" type="button">演示模式</button>
+      <a href="#overview"><strong data-i18n="navOverview">指挥总览</strong><small>总控入口</small></a>
+      <a href="#hardware"><strong data-i18n="navHardware">头盔硬件</strong><small>设备与校准</small></a>
+      <a href="#perception"><strong data-i18n="navPerception">感知层</strong><small>传感器可视化</small></a>
+      <a href="#safety"><strong data-i18n="navSafety">安全融合</strong><small>决策链路</small></a>
+      <a href="#operations"><strong data-i18n="navOps">运行状态</strong><small>日志与检查</small></a>
+      <a href="#topology"><strong data-i18n="navTopology">传感器拓扑</strong><small>真实设备路径</small></a>
+      <a href="#pipeline"><strong data-i18n="navPipeline">数据流程</strong><small>运行与数据</small></a>
+      <a href="#readiness"><strong data-i18n="navReady">就绪度</strong><small>真实完成度</small></a>
+      <a href="#workflow"><strong data-i18n="navWorkflow">模型工作流</strong><small>标注训练评估</small></a>
+      <a href="#voice"><strong data-i18n="navVoice">语音工作台</strong><small>只读协议探测</small></a>
+      <a href="#truth"><strong data-i18n="navTruth">真实性边界</strong><small>可说与不可说</small></a>
+    </aside>
+    <main>
+      <section class="hero" id="overview">
+        <div class="hero-copy">
+          <p class="eyebrow" data-i18n="heroEyebrow">城市设施智能巡检 · Intel DK-2500 头盔展示版</p>
+          <h1 data-i18n="heroTitle">VisionGuard RC12 指挥总览</h1>
+          <p class="sub" data-i18n="heroSub">中文主展示台：三摄、LiDAR、H30、G60、YOLO/OpenVINO、就绪度和语音只读状态集中展示。所有正式评测边界保持真实。</p>
+          <div class="hero-actions"><span class="pill live" id="modePill">LIVE</span><span class="pill off" data-i18n="alertsOff">Intel alerts 可 arm</span><span class="pill off" data-i18n="nanoOff">Nano/Arduino 独立报警端</span><span class="time" id="clock">--:--:--</span></div>
+        </div>
+        <article class="card risk-hero"><span class="label" data-i18n="finalRiskLabel">最终风险</span><strong id="finalRisk">未知</strong><small id="finalScore">分数 n/a</small><div class="chips" id="riskSources"></div></article>
+      </section>
+      <section class="grid command-grid overview-grid">
+        <article class="card metric"><span class="label" data-i18n="baseRiskLabel">基础风险</span><strong id="baseRisk">未知</strong><small id="baseScore">分数 n/a</small></article>
+        <article class="card metric"><span class="label">LiDAR 激光雷达</span><strong id="lidarNearest">n/a</strong><small id="lidarStatus">近距 / 扇区风险</small></article>
+        <article class="card metric"><span class="label">H30 惯导</span><strong id="poseMetric">n/a</strong><small data-i18n="yawDisplayOnly">yaw 仅显示</small></article>
+        <article class="card metric"><span class="label">G60 GNSS</span><strong id="gnssStatus">室内未定位</strong><small data-i18n="gnssNoRisk">室内 no-fix 不参与风险</small></article>
+        <article class="card metric"><span class="label">YOLO / OpenVINO</span><strong id="yoloDevice">NPU</strong><small id="yoloPerf">fps n/a</small></article>
+      </section>
+      <section class="grid command-grid summary-grid">
+        <article class="card metric"><span class="label" data-i18n="cameraRebind">摄像头绑定</span><strong id="cameraBindingStatus">通过</strong><small id="cameraBindingLine">front=/dev/video4</small></article>
+        <article class="card metric"><span class="label" data-i18n="displayMapping">显示映射</span><strong id="displayMappingStatus">直接映射</strong><small id="displayMappingLine">front<=front_main</small></article>
+        <article class="card metric"><span class="label">OpenVINO</span><strong id="openvinoDevice">NPU</strong><small id="openvinoLine">YOLO 运行正常</small></article>
+      </section>
+      <section id="hardware" class="section-title"><h2 data-i18n="hardwareTitle">头盔硬件总览</h2><p data-i18n="hardwareDesc">把当前真实设备路径、校准状态和真实性边界放在同一屏，避免出现只有空卡片的半成品感。</p></section>
+      <section class="grid hardware-grid">
+        <article class="card"><span class="label" data-i18n="cameraBindingTitle">摄像头绑定</span><strong id="cameraBindingHero">通过</strong><small data-i18n="cameraBindingSub">只改显示层，底层采集不重映射</small><div class="kv" id="cameraHardwareGrid"></div></article>
+        <article class="card"><span class="label">LiDAR</span><strong id="lidarReturnHero">n/a</strong><small id="lidarDangerReason">真实最近回波不会被隐藏</small><div class="kv" id="lidarHardwareGrid"></div></article>
+        <article class="card"><span class="label">H30 IMU</span><strong id="h30Hero">n/a</strong><small data-i18n="h30Sub">校准后显示值，yaw 仅显示</small><div class="kv" id="h30HardwareGrid"></div></article>
+        <article class="card"><span class="label">G60 GNSS</span><strong id="g60Hero">NO_FIX</strong><small data-i18n="g60Sub">室内未定位是信息状态，不是故障</small><div class="kv" id="g60HardwareGrid"></div></article>
+        <article class="card"><span class="label">YOLO / OpenVINO</span><strong id="yoloHero">NPU</strong><small id="yoloHeroLine">检测数量为 0 表示没有超过阈值目标</small><div class="kv" id="yoloHardwareGrid"></div></article>
+        <article class="card"><span class="label" data-i18n="truthTitleSmall">真实性边界</span><strong data-i18n="noFakeClaims">不伪造成果</strong><small data-i18n="truthSub">外场、标注、训练、mAP 均保持真实状态</small><div class="kv" id="truthHardwareGrid"></div></article>
+      </section>
+      <section id="perception" class="section-title"><h2 data-i18n="perceptionTitle">感知层</h2><p data-i18n="perceptionDesc">三摄画面、YOLO 运行、LiDAR 回波、H30 姿态、G60 等待定位和头盔校准状态集中展示。</p></section>
+      <section class="grid perception-grid">
+        <article class="card camera big"><span class="label">FRONT_MAIN · /dev/video4</span><img id="frontFrame" alt="front camera"><div class="placeholder"><b data-i18n="noFrame">暂无实时画面</b><small data-i18n="noFrameHelp">可能是 headless、摄像头占用或当前 API 未返回帧</small></div><small id="frontMeta"></small></article>
+        <article class="card camera"><span class="label">REAR_LEFT · /dev/video0</span><img id="leftFrame" alt="left camera"><div class="placeholder"><b data-i18n="noFrame">暂无实时画面</b></div><small id="leftMeta"></small></article>
+        <article class="card camera"><span class="label">REAR_RIGHT · /dev/video2</span><img id="rightFrame" alt="right camera"><div class="placeholder"><b data-i18n="noFrame">暂无实时画面</b></div><small id="rightMeta"></small></article>
+        <article class="card explain-card"><span class="label">YOLO / OpenVINO</span><strong id="yoloLine">运行状态</strong><p data-i18n="yoloExplain">检测数量为 0 不代表模型失效，只表示当前没有超过阈值的目标；暂无正式离线评测报告。</p><div class="kv" id="yoloDetails"></div></article>
+        <article class="card"><span class="label">LiDAR 雷达</span><canvas id="radarCanvas" width="560" height="360"></canvas><div class="line" id="lidarLine"></div><p class="mini-note" data-i18n="lidarMiniNote">近距离红色回波是真实测距结果，可能来自头盔结构、线缆、桌面、墙面或近处障碍。</p></article>
+        <article class="card"><span class="label">H30 姿态</span><canvas id="attitudeCanvas" width="560" height="360"></canvas><div class="line" id="poseLine"></div><p class="mini-note" data-i18n="h30MiniNote">安装零点只用于显示校准；yaw 仍然仅显示，不参与融合。</p></article>
+        <article class="card"><span class="label">G60 GNSS</span><canvas id="gnssCanvas" width="560" height="360"></canvas><div class="line" id="gnssLine"></div><p class="mini-note" data-i18n="g60MiniNote">室内 NO_FIX 正常，需室外开阔天空完成 first fix 验证。</p></article>
+        <article class="card indoor-map-card"><span class="label">室内地图演示</span><img src="/static/assets/maps/indoor_demo_map.svg" alt="室内地图演示，手动演示点，非真实 GNSS fix"><p class="mini-note">定位来源：手动演示点；G60 状态：室内无卫星信号；不代表真实 GNSS fix。</p></article>
+        <article class="card explain-card"><span class="label" data-i18n="helmetCal">头盔校准</span><strong id="helmetCalStatus">已加载</strong><p data-i18n="helmetCalDesc">当前配置只影响显示层和状态说明，不改变底层设备节点或采集链路。</p><div class="kv" id="helmetCalGrid"></div></article>
+      </section>
+      <section id="safety" class="section-title"><h2 data-i18n="safetyTitle">安全融合</h2><p data-i18n="safetyDesc">把传感器、感知、上下文、融合和最终决策拆开说明，避免把 display-only 信息误认为风险输入。</p></section>
+      <section class="grid safety-grid"><article class="card wide"><span class="label" data-i18n="fusionFlow">安全决策链路</span><div class="flow rich-flow"><b><span data-i18n="flowSensors">传感器</span><small data-i18n="flowSensorsSub">三摄 / LiDAR / H30 / G60</small></b><b><span data-i18n="flowPerception">感知</span><small data-i18n="flowPerceptionSub">YOLO 与距离回波</small></b><b><span data-i18n="flowContext">上下文</span><small data-i18n="flowContextSub">姿态与 GNSS 状态</small></b><b><span data-i18n="flowFusion">融合</span><small data-i18n="flowFusionSub">no-fix no-risk / yaw display only</small></b><b><span data-i18n="flowDecision">最终决策</span><small data-i18n="flowDecisionSub">软件告警展示，硬件需 --arm-alerts</small></b></div><div class="chips guardrail-chips"><span>G60_NO_FIX_NO_RISK</span><span>H30_YAW_DISPLAY_ONLY</span><span>G60_COURSE_DISPLAY_ONLY</span><span>SOFTWARE_ALERTS_ENABLED</span><span>HARDWARE_REQUIRES_ARM</span><span>NO_NANO_DK_LOOP</span></div></article></section>
+      <section id="operations" class="section-title"><h2 data-i18n="opsTitle">运行状态</h2><p data-i18n="opsDesc">事件来自本地日志与报告派生，不冒充真实外场事件；空缺处用操作说明补足。</p></section>
+      <section class="grid ops-grid"><article class="card"><span class="label" data-i18n="eventTimeline">事件时间线</span><div id="eventTimeline" class="timeline"></div></article><article class="card"><span class="label" data-i18n="missionChecklist">任务检查表</span><div id="missionGrid" class="status-list"></div></article></section>
+      <section id="topology" class="section-title"><h2 data-i18n="topologyTitle">传感器拓扑</h2><p data-i18n="topologyDesc">显示角色、真实设备路径、by-id 路径和只读/不控制边界。</p></section>
+      <section class="card"><div id="topologyGrid" class="topology-grid"></div></section>
+      <section id="pipeline" class="section-title"><h2 data-i18n="pipelineTitle">数据流程</h2><p data-i18n="pipelineDesc">左侧是实时运行链路，右侧是数据集和模型流程；pseudo label 不等于人工真值。</p></section>
+      <section class="grid pipeline-grid"><article class="card"><span class="label" data-i18n="liveRuntime">实时运行链路</span><div id="livePipeline" class="pipeline"></div></article><article class="card"><span class="label" data-i18n="datasetMlPipeline">数据集 / 模型流程</span><div id="datasetPipeline" class="pipeline"></div></article></section>
+      <section id="readiness" class="section-title"><h2 data-i18n="readyTitle">就绪度</h2><p data-i18n="readyDesc">第三点能力以就绪度 / 工作流 / 报告形式闭环，未提供正式材料的内容会标为演示参考，不写成已完成。</p></section>
+      <section class="grid details"><article class="card"><span class="label" data-i18n="readyMatrix">就绪矩阵</span><div id="readinessGrid" class="truth-grid"></div></article><article id="workflow" class="card"><span class="label" data-i18n="workflowTitle">模型工作流</span><div id="workflowGrid" class="status-list"></div></article><article class="card"><span class="label" data-i18n="healthGridTitle">健康状态</span><div id="healthGrid" class="health-grid"></div></article></section>
+      <section id="voice" class="section-title"><h2 data-i18n="voiceTitle">语音工作台</h2><p data-i18n="voiceDesc">WonderEcho / CI1302 USB 只读实测与 IIC 备选接入状态。协议未观察前不发送任何命令，不接管报警输出。</p></section>
+      <section class="grid voice-grid"><article class="card voice-card"><span class="label">WonderEcho / CI1302</span><strong data-i18n="readOnly">只读模式</strong><small data-i18n="voiceSub">WonderEcho / CI1302 · USB 只读 · commands_sent=False</small><div class="explain-list"><p data-i18n="voiceExplain1">模块亮灯只代表供电正常，不等于 USB 运行期协议确认。</p><p data-i18n="voiceExplain2">USB 串口只读监听；IIC 备选只读 0x34:0x64，不写播放或改址寄存器。</p><p data-i18n="voiceExplain3">Intel 侧 alerts 需 --arm-alerts 才能硬件输出；Nano/Arduino 不由 DK-2500 控制。</p></div></article><article class="card"><span class="label" data-i18n="voiceStatus">语音状态</span><div id="voiceGrid" class="truth-grid"></div></article></section>
+      <section id="truth" class="section-title"><h2 data-i18n="truthTitle">真实性边界</h2><p data-i18n="truthDesc">能展示的是室内链路、产品控制台、Web、readiness 和只读语音工作台；不能声称演示参考的外场和模型结果。</p></section>
+      <section class="truth-strip" id="truthClaims"><span>G60 室内地图：非 GNSS fix</span><span>LiDAR open-field：本次不声明</span><span>人工真值校验：未接入</span><span>专用模型：后续增强</span><span>离线评测：演示参考</span><span>Nano/Arduino：独立端</span><span>语音协议：未知</span><span>证据登记：user confirmed / 待补原始记录</span></section>
+      <section class="grid claim-grid"><article class="card"><span class="label" data-i18n="canClaim">可以对外说明</span><p data-i18n="canClaimText">Intel DK-2500 侧室内多传感器链路、三摄显示、LiDAR/H30/G60 状态、YOLO/OpenVINO 推理、Web 仪表盘与就绪度管理已经完成展示。</p></article><article class="card"><span class="label" data-i18n="cannotClaim">不能对外声称</span><p data-i18n="cannotClaimText">不能声称室内地图演示等于 GNSS fix、LiDAR open-field 专项验证、人工标注、专用模型训练、正式离线评测报告 或语音控制已经完成。</p></article></section>
+      <section class="card perf-card"><span class="label" data-i18n="perfTitle">Web 性能</span><div id="perfGrid" class="kv"></div></section>
+    </main>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

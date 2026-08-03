@@ -1,0 +1,96 @@
+{
+  "version": "helmet_mount_calibration_v1",
+  "created_at": null,
+  "camera": {
+    "front_main": {
+      "device": "/dev/video4",
+      "role": "front_main",
+      "rotate_deg": 0,
+      "flip_horizontal": false,
+      "flip_vertical": false,
+      "verified_by_human": true,
+      "note": "Do not change device mapping. Only use display transform if needed."
+    },
+    "rear_left": {
+      "device": "/dev/video0",
+      "role": "rear_left",
+      "rotate_deg": 0,
+      "flip_horizontal": true,
+      "flip_vertical": false,
+      "verified_by_human": true,
+      "note": "Left/right must be confirmed from real image, not USB port order."
+    },
+    "rear_right": {
+      "device": "/dev/video2",
+      "role": "rear_right",
+      "rotate_deg": 0,
+      "flip_horizontal": false,
+      "flip_vertical": false,
+      "verified_by_human": true,
+      "note": "Left/right must be confirmed from real image, not USB port order."
+    }
+  },
+  "h30": {
+    "enabled": true,
+    "port": "/dev/serial/by-id/usb-1a86_USB_Single_Serial_5A9B013328-if00",
+    "baud": 460800,
+    "mount_pitch_offset_deg": 16.5872,
+    "mount_roll_offset_deg": 4.5322,
+    "mount_yaw_offset_deg": 93.0212,
+    "yaw_display_only": true,
+    "used_in_fusion": false,
+    "zero_calibrated": true,
+    "calibration_samples": 799,
+    "note": "Helmet mounting may be tilted. Apply offsets only for display/context, not for claiming high precision attitude."
+  },
+  "lidar": {
+    "enabled": true,
+    "port": "/dev/serial/by-id/usb-Silicon_Labs_CP2102_USB_to_UART_Bridge_Controller_0001-if00-port0",
+    "baud": 230400,
+    "mount_angle_offset_deg": 0.0,
+    "front_sector_center_deg": 0.0,
+    "left_sector_center_deg": 90.0,
+    "right_sector_center_deg": -90.0,
+    "back_sector_center_deg": 180.0,
+    "sector_width_deg": 60.0,
+    "zero_calibrated": false,
+    "note": "LiDAR sector mapping may need angle offset after helmet mounting."
+  },
+  "g60": {
+    "enabled": true,
+    "port": "/dev/serial/by-id/usb-1a86_USB_Single_Serial_5A9B010507-if00",
+    "baud": 9600,
+    "indoor_no_fix_is_ok": true,
+    "course_display_only": true,
+    "used_for_risk_when_no_fix": false
+  },
+  "voice": {
+    "read_only": true,
+    "protocol_confirmed": false,
+    "commands_sent": false,
+    "control_enabled": false
+  },
+  "arduino_nano_alarm": {
+    "managed_by_this_pack": false,
+    "dk2500_control_loop_completed": false,
+    "note": "Nano/Arduino alarm module is independent and must not be modified by Intel-side validation."
+  },
+  "display_mapping": {
+    "enabled": true,
+    "note": "Display-only mapping for helmet-mounted UI. Raw device mapping is unchanged.",
+    "camera_panels": {
+      "front_main": "front_main",
+      "rear_left": "rear_left",
+      "rear_right": "rear_right"
+    }
+  },
+  "camera_current_binding": {
+    "enabled": true,
+    "source": "helmet_camera_rebind_wizard",
+    "front_main_device": "/dev/video4",
+    "rear_left_device": "/dev/video0",
+    "rear_right_device": "/dev/video2",
+    "verified_by_human": true,
+    "note": "Physical USB topology changed after helmet mounting. These bindings are display-layer and runtime input hints."
+  }
+}

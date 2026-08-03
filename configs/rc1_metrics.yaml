@@ -1,0 +1,9 @@
+metrics:
+  live_metrics_json: reports/rc1_live_metrics.json
+  live_metrics_jsonl: reports/rc1_live_metrics.jsonl
+  benchmark_cpu_json: reports/benchmark_openvino_cpu.json
+  benchmark_npu_json: reports/benchmark_openvino_npu.json
+  dataset_validation_json: reports/dataset_v4_validation.json
+  pseudo_validation_json: reports/pseudo_label_validation.json
+  recording_validation_json: reports/recording_validation.json
+

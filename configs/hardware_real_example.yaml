@@ -1,0 +1,119 @@
+global:
+  mode: mock
+  log_level: INFO
+  loop_hz: 20
+  enable_hud: true
+  enable_yolo: true
+  enable_recording: false
+
+cameras:
+  front_main:
+    enabled: true
+    mode: real
+    device: /dev/video0
+    logical_name: front_main
+    width: 640
+    height: 480
+    fps: 30
+    fourcc: MJPG
+    mock_video_path: ""
+  rear_left:
+    enabled: true
+    mode: real
+    device: /dev/video2
+    logical_name: rear_left
+    width: 640
+    height: 480
+    fps: 30
+    fourcc: MJPG
+    mock_video_path: ""
+  rear_right:
+    enabled: true
+    mode: mock
+    device: /dev/video4
+    logical_name: rear_right
+    width: 640
+    height: 480
+    fps: 30
+    fourcc: MJPG
+    mock_video_path: ""
+
+imu:
+  enabled: true
+  mode: mock
+  interface: i2c
+  i2c_bus: 1
+  address_primary: 0x4B
+  address_fallback: 0x4A
+  update_hz: 50
+
+tof:
+  enabled: true
+  mode: mock
+  port: /dev/ttyUSB_tof
+  baudrate: 921600
+  update_hz: 20
+  warning_distance_m: 2.0
+  danger_distance_m: 1.0
+  bytesize: 8
+  parity: N
+  stopbits: 1
+  timeout_s: 0.05
+  frame_header: 0xA5
+
+radar:
+  enabled: true
+  mode: mock
+  port: /dev/ttyUSB_radar
+  baudrate: 256000
+  update_hz: 10
+  bytesize: 8
+  parity: N
+  stopbits: 1
+  timeout_s: 0.05
+
+voice:
+  enabled: true
+  mode: mock
+  interface: uart
+  port: /dev/ttyUSB_voice
+  baudrate: 115200
+  timeout_s: 0.02
+  keyboard_input: true
+  commands:
+    - start
+    - stop
+    - left
+    - right
+    - rear_view
+    - warning_ack
+
+yolo:
+  enabled: true
+  mode: mock
+  model_path: models/yolo_openvino.xml
+  device: AUTO
+  input_size: 640
+  conf_threshold: 0.35
+  iou_threshold: 0.45
+  mock_classes:
+    - person
+    - bicycle
+    - motorcycle
+    - car
+
+fusion:
+  enabled: true
+  ttc_warning_s: 3.0
+  ttc_danger_s: 1.5
+  smoothing_alpha: 0.35
+  yolo_near_distance_m: 4.0
+
+hud:
+  enabled: true
+  width: 1280
+  height: 720
+  fullscreen: false
+  show_fps: true
+  mock_background: true
+  window_name: VisionGuard HUD

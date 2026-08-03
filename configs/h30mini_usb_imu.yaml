@@ -1,0 +1,8 @@
+h30mini:
+  connection: USB Type-C serial
+  port: auto
+  baud_candidates: [115200, 921600, 460800, 230400, 9600]
+  protocol_candidates: [json, csv, wit55, wheeltec_text, raw]
+  raw_capture_dir: data/serial_captures
+  mock_path: data/mock_serial/h30mini_mock.jsonl
+  warning: real protocol must be confirmed after hardware arrives

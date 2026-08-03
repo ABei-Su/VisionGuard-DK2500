@@ -1,0 +1,41 @@
+classes:
+  high_risk:
+    person: 0.45
+    bicycle: 0.45
+    motorcycle: 0.45
+    car: 0.50
+    bus: 0.50
+    truck: 0.50
+  medium_risk:
+    dog: 0.55
+    cat: 0.55
+    traffic light: 0.60
+    stop sign: 0.60
+  blocked:
+    - tv
+    - chair
+    - toilet
+    - keyboard
+    - laptop
+    - cup
+    - bottle
+    - book
+    - mouse
+    - remote
+    - couch
+    - bed
+    - dining table
+    - microwave
+    - oven
+    - refrigerator
+
+geometry:
+  min_area_ratio: 0.002
+  max_area_ratio: 0.85
+  min_edge_margin_ratio: 0.002
+
+quality:
+  keep_score: 60
+  min_track_hits: 2
+  lidar_consistency_bonus: 12
+

@@ -1,0 +1,83 @@
+VisionGuard project status report
+Project root: /home/su/桌面/visionguard
+PASS configs/hardware.yaml loaded
+
+Module configuration:
+  camera.front_main: mode=real device=/dev/video4
+  camera.rear_left: mode=real device=/dev/video0
+  camera.rear_right: mode=real device=/dev/video2
+  yolo: mode=real model=models/yolov8n_openvino_model/yolov8n.xml device=CPU allowed_classes=person,bicycle,car,motorcycle,bus,truck,traffic light,stop sign
+  imu: mode=mock interface=i2c
+  voice: mode=mock interface=uart mock_random_commands=False
+  lidar: enabled=True mode=mock type=tmini_plus port=/dev/ttyUSB0 baud=230400 scan_hz=10 angle_offset=0
+  lidar sectors: front=[-30, 30] front_left=[30, 75] left=[75, 135] rear_left=[135, 180] rear=[150, 210] rear_right=[180, 225] right=[225, 315] front_right=[315, 30]
+  alert: enabled=True mode=mock pwm_enabled=False buzzer_cooldown_s=1.5
+  alert pins: left=None right=None buzzer=None led=None
+  legacy tof: mode=mock optional=True
+  legacy radar: mode=mock optional=True
+  legacy_fusion: enabled=False allow_mock_risk=False
+  spatial fusion: available (LiDAR primary + YOLO + IMU + Voice; legacy TOF/RADAR only when legacy_fusion.enabled=true)
+PASS front_main mapping is real /dev/video4
+PASS rear_left mapping is real /dev/video0
+PASS rear_right mapping is real /dev/video2
+PASS YOLO mode is real
+PASS YOLO allowed_classes configured
+PASS IMU remains mock
+PASS VOICE remains mock
+PASS legacy TOF remains mock
+PASS legacy RADAR remains mock
+PASS LiDAR defaults to mock while waiting for T-MINI PLUS
+PASS Alert defaults to mock while waiting for motor/buzzer/LED driver hardware
+PASS legacy_fusion disabled by default; mock TOF/RADAR cannot drive main spatial risk
+PASS voice.mock_random_commands disabled by default
+
+Camera device nodes:
+PASS front_main device exists: /dev/video4
+PASS rear_left device exists: /dev/video0
+PASS rear_right device exists: /dev/video2
+
+OpenVINO:
+PASS OpenVINO import OK: version=2024.6.0-17404-4c0f47d2335-releases/2024/6
+PASS OpenVINO devices: CPU
+
+YOLO model files:
+PASS model exists: models/yolov8n_openvino_model/yolov8n.xml
+PASS model exists: models/yolov8n_openvino_model/yolov8n.bin
+PASS model exists: models/yolov8n.onnx
+
+Demo artifacts:
+PASS artifact exists: data/openvino_yolo_filtered.jpg
+WARN optional artifact not found: data/tmini_plus_lidar_plot.png
+
+Snapshots:
+PASS current final snapshot exists: snapshots/visionguard_threecam_yolo_real_filtered_20260525_001413.tar.gz
+
+Deliverables:
+PASS deliverable exists: deliverables/visionguard_threecam_yolo_real_package.tar.gz
+PASS deliverable exists: deliverables/visionguard_final_stage_package.tar.gz
+PASS deliverable exists: deliverables/visionguard_pre_hardware_software_ready_package.tar.gz
+PASS deliverable exists: deliverables/visionguard_pre_hardware_algorithm_optimized_package.tar.gz
+
+Key documents:
+PASS doc exists: AGENTS.md
+PASS doc exists: docs/new_codex_start_prompt.md
+PASS doc exists: docs/PROJECT_HANDOFF_SUMMARY.md
+PASS doc exists: docs/project_current_status.md
+PASS doc exists: docs/next_tasks.md
+PASS doc exists: docs/openvino_yolo_bringup.md
+PASS doc exists: docs/dk2500_con3_pin_plan.md
+PASS doc exists: docs/visionguard_hardware_wiring_overview.md
+PASS doc exists: docs/visionguard_full_hardware_connection_guide.md
+PASS doc exists: docs/FUTURE_SESSION_CHECKLIST.md
+PASS doc exists: docs/tmini_plus_lidar_bringup.md
+PASS doc exists: docs/updated_hardware_architecture.md
+PASS doc exists: docs/spatial_fusion_design.md
+
+Current hardware architecture summary:
+  Stable base: three real USB cameras + OpenVINO YOLO real inference on front_main only.
+  New planning track: T-MINI PLUS is the main 360 degree distance radar, defaulting to mock until hardware arrives.
+  SDAM TOF and HLK-LD2410B are legacy optional modules and remain mock; legacy_fusion is disabled by default.
+  IMU, voice, and alert hardware are still mock/interface-reserved.
+  Next recommended bring-up: BNO080/BNO085 I2C detection, then T-MINI PLUS mock-to-real UART test.
+
+Summary: PASS=41 WARN=1 FAIL=0

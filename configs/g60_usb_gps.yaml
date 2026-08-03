@@ -1,0 +1,9 @@
+g60_gps:
+  connection: USB serial
+  port: auto
+  baud_candidates: [9600, 38400, 115200, 230400]
+  protocol_candidates: [nmea, wheeltec_text, raw]
+  nmea_sentences: [GGA, RMC, VTG, GSA, GSV]
+  raw_capture_dir: data/serial_captures
+  mock_path: data/mock_serial/g60_gps_mock.nmea
+  indoor_no_fix_is_not_failure: true

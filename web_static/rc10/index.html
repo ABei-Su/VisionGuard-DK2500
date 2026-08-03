@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VisionGuard RC10.3 Dashboard</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="logo">VG</div>
+      <div class="side-title">VisionGuard RC10.3</div>
+      <nav>
+        <a>Overview</a><a>Cameras</a><a>Safety</a><a>LiDAR</a><a>Pose</a><a>GNSS</a><a>YOLO</a><a>Health</a><a>Readiness</a><a>Voice</a><a>Truthfulness</a>
+      </nav>
+    </aside>
+    <main class="main">
+      <header class="hero-header">
+        <div>
+          <div class="eyebrow">Productized Urban Facility Inspection Operations Console</div>
+          <h1>VisionGuard RC10.3</h1>
+          <p>Modern blue-black operations dashboard for cameras, LiDAR, H30, G60, YOLO, readiness, voice USB and truthfulness.</p>
+        </div>
+        <div class="header-pills">
+          <span class="pill mode" id="modePill">LIVE</span>
+          <span class="pill risk" id="finalRisk">FINAL UNKNOWN</span>
+          <span class="pill off">ALERTS OFF</span>
+        </div>
+      </header>
+      <section class="dashboard-grid">
+        <article class="card risk-card">
+          <div class="card-label">Final Safety Decision</div>
+          <div class="risk-big" id="riskBig">UNKNOWN</div>
+          <div class="risk-score" id="riskScore">score n/a</div>
+          <div class="chips" id="riskSources"></div>
+        </article>
+        <article class="card sensor-card"><div class="card-label">LiDAR Radar</div><div class="metric-value" id="lidarNearest">n/a</div><div class="metric-sub">nearest mm</div><canvas id="lidarCanvas" width="420" height="260"></canvas></article>
+        <article class="card sensor-card"><div class="card-label">H30 Pose</div><div class="metric-value" id="h30Pitch">n/a</div><div class="metric-sub" id="h30Roll">roll n/a · yaw display only</div><canvas id="h30Canvas" width="420" height="260"></canvas></article>
+        <article class="card sensor-card"><div class="card-label">G60 GNSS</div><div class="metric-value small" id="g60Status">OFF</div><div class="metric-sub" id="g60Sats">sats n/a · no-fix no-risk</div><canvas id="gnssCanvas" width="420" height="260"></canvas></article>
+        <article class="card cameras-card"><div class="card-label">Three-Camera View</div><div class="frames"><img id="frontFrame" alt="front"><img id="leftFrame" alt="rear left"><img id="rightFrame" alt="rear right"></div></article>
+        <article class="card yolo-card"><div class="card-label">YOLO NPU Pipeline</div><div class="metric-value small" id="yoloDevice">OFF</div><div class="kv"><span id="yoloFps">fps n/a</span><span id="yoloLatency">lat n/a</span><span id="yoloDetections">det 0</span></div><div class="warning-line">Accuracy / mAP / precision / recall: NOT VERIFIED</div></article>
+        <article class="card health-card"><div class="card-label">Sensor Health</div><div id="healthGrid" class="health-grid"></div></article>
+
+        <article class="card readiness-card"><div class="card-label">Field / Dataset / ML Readiness</div><div id="readinessGrid" class="truth-grid"></div></article>
+        <article class="card voice-card"><div class="card-label">Voice USB Read-only Bridge</div><div class="metric-value small" id="voiceStatus">UNKNOWN</div><div class="metric-sub" id="voiceDetails">protocol unknown · no commands sent</div></article>
+        <article class="card truth-card"><div class="card-label">Truthfulness Strip</div><div id="truthFlags" class="truth-grid"></div></article>
+      </section>
+    </main>
+  </div>
+  <div id="offlineBanner" class="offline hidden">Dashboard API offline</div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

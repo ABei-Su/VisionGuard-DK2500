@@ -1,0 +1,30 @@
+version: v4
+stage: no_manual_label_engineering
+model_stage: COCO_BASELINE_TEACHER
+teacher_model: models/yolov8n_openvino_model/yolov8n.xml
+student_model: ""
+default_device: NPU
+auto_device: true
+fallback_device: CPU
+
+hardware:
+  front_main: /dev/video0
+  rear_left: /dev/video2
+  rear_right: /dev/video4
+  lidar_port: /dev/ttyUSB0
+  lidar_baud: 230400
+
+camera:
+  fourcc: MJPG
+  width: 1280
+  height: 720
+  fps: 30
+
+pipeline:
+  raw_root: dataset/raw_v4
+  pseudo_root: dataset/pseudo_v4
+  filtered_root: dataset/pseudo_v4_filtered
+  yolo_root: dataset/yolo_pseudo_v4
+  calibration_root: dataset/calibration_v4
+  reports_root: reports
+

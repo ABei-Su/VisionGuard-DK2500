@@ -1,0 +1,18 @@
+roles:
+  lidar:
+    vid_pid: 10c4:ea60
+    description_hint: Silicon Labs CP2102
+    default_port: /dev/ttyUSB0
+  h30mini_usb_imu:
+    role: read_only_protocol_inference
+    never_use_lidar_port: true
+  g60_usb_gps:
+    role: read_only_nmea_detection
+    never_use_lidar_port: true
+  voice_module:
+    role: probe_only
+    protocol: unknown
+  esp32_legacy_imu:
+    status: legacy_not_default_in_rc4
+raw_capture:
+  path: data/serial_captures

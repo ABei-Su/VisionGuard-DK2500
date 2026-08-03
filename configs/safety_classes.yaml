@@ -1,0 +1,67 @@
+profile: riding
+
+inference_classes:
+  high_risk:
+    - person
+    - bicycle
+    - motorcycle
+    - car
+    - bus
+    - truck
+  medium_risk:
+    - dog
+    - cat
+    - traffic light
+    - stop sign
+  blocked:
+    - tv
+    - toilet
+    - chair
+    - couch
+    - bed
+    - dining table
+    - laptop
+    - keyboard
+    - mouse
+    - remote
+    - book
+    - cup
+    - bottle
+    - bowl
+    - sink
+    - refrigerator
+    - oven
+    - microwave
+    - potted plant
+    - cell phone
+    - handbag
+    - backpack
+    - umbrella
+
+custom_training_classes:
+  - pedestrian
+  - cyclist
+  - motorcyclist
+  - e_bike
+  - scooter
+  - car
+  - bus
+  - truck
+  - opening_door
+  - parked_car_door
+  - static_obstacle
+  - cone
+  - barrier
+  - dog
+  - unknown_obstacle
+
+notes:
+  current_model: COCO baseline with riding safety filter
+  missing_custom_classes:
+    - opening_door
+    - parked_car_door
+    - e_bike
+    - scooter
+    - unknown_obstacle
+  training_status: NOT_YET
+

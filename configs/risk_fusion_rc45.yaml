@@ -1,0 +1,14 @@
+critical_mm: 350
+danger_mm: 500
+warn_mm: 1000
+danger_hold_sec: 0.8
+warning_hold_sec: 0.5
+safe_recover_sec: 0.6
+ttc_danger_sec: 1.5
+ttc_warning_sec: 3.0
+gps_speed_thresholds:
+  stopped_kmh: 1
+  slow_kmh: 8
+  moving_kmh: 25
+imu_turn_rate_threshold_dps: 18
+imu_tilt_threshold_deg: 18

@@ -1,0 +1,23 @@
+release: Software Final RC1
+hardware:
+  front_main: /dev/video0
+  rear_left: /dev/video2
+  rear_right: /dev/video4
+  lidar: /dev/ttyUSB0
+  lidar_baud: 230400
+camera:
+  fourcc: MJPG
+  width: 1280
+  height: 720
+  fps: 30
+openvino:
+  default_device: NPU
+  fallback_device: CPU
+model:
+  stage: COCO BASELINE TEACHER
+  path: models/yolov8n_openvino_model/yolov8n.xml
+  custom_model_trained: false
+pipeline:
+  pseudo_pipeline_ready: true
+  ground_truth_metrics_available: false
+

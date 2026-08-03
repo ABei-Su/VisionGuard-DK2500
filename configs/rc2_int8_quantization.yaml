@@ -1,0 +1,13 @@
+stage: RC2_INT8
+target: COCO_BASELINE_OPENVINO_IR
+custom_model_trained: false
+manual_ground_truth: false
+source_model: models/yolov8n_openvino_model/yolov8n.xml
+output_dir: models/yolov8n_openvino_int8_rc2
+output_model: models/yolov8n_openvino_int8_rc2/yolov8n_int8.xml
+calibration_dir: dataset/calibration_v4
+subset_size: 300
+image_size: 640
+preset: performance
+target_device: NPU
+

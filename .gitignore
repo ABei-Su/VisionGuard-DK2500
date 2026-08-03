@@ -1,0 +1,68 @@
+# Python environments and caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# IDE and operating-system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*~
+*.swp
+
+# Local agent handoff and scratch markers
+AGENTS.md
+CON3
+OFF
+暂时不接，后期预留
+
+# Runtime output and hardware evidence
+/logs/
+/reports/
+/recordings/
+/snapshots/
+/deliverables/
+
+# Captured datasets and generated labels
+/dataset/
+/datasets/
+
+# Large or generated media. Lightweight CSV/NMEA mock fixtures remain tracked.
+data/**/*.jpg
+data/**/*.jpeg
+data/**/*.png
+data/**/*.mp4
+data/**/*.avi
+data/**/*.mkv
+data/camera_probe/
+data/demo_recordings/
+
+# User-provided demo images are not redistributed. Source/license manifests remain trackable.
+assets/yolo_demo/**/*.jpg
+assets/yolo_demo/**/*.jpeg
+assets/yolo_demo/**/*.png
+
+# Model weights and generated OpenVINO artifacts are obtained separately.
+models/**/*.onnx
+models/**/*.bin
+models/**/*.blob
+models/**/*.xml
+models/**/metadata.yaml
+models/**/quantization_info.json
+
+# Local configuration backups and temporary exports
+*.bak
+*.bak.*
+*.tar
+*.tar.gz
+*.zip
+*.log

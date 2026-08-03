@@ -1,0 +1,8 @@
+voice_usb_stage4a:
+  enabled: true
+  role: probe_only
+  location: USB Hub on DK-2500
+  protocol: unknown
+  semantic_recognition: false
+  control_enabled: false
+  safety_note: Voice USB detection must not affect RC3 risk decisions.

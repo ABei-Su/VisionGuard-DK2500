@@ -1,0 +1,42 @@
+hardware:
+  front_main: /dev/video0
+  rear_left: /dev/video2
+  rear_right: /dev/video4
+  lidar_port: /dev/ttyUSB0
+  lidar_baud: 230400
+
+camera:
+  fourcc: MJPG
+  width: 1280
+  height: 720
+  fps: 30
+
+openvino:
+  default_device: CPU
+  prefer_npu: false
+  baseline_model: models/yolov8n_openvino_model/yolov8n.xml
+  baseline_labels: models/yolov8n_openvino_model/metadata.yaml
+  model_truth: COCO_BASELINE
+
+algorithm:
+  class_profile: riding
+  min_distance_mm: 250
+  warning_mm: 1000
+  danger_mm: 500
+  critical_mm: 350
+  front_yolo_every_n: 3
+  rear_yolo_every_n: 8
+  max_yolo_fps: 12
+  min_track_hits: 2
+  track_timeout_sec: 1.0
+  ttc_warning_sec: 3.0
+  ttc_danger_sec: 1.5
+  distance_smoothing: 0.6
+
+ui:
+  canvas_width: 1920
+  canvas_height: 1080
+  display_scale: 0.65
+  title: VisionGuard Final Console V3
+  subtitle: Four-Hardware Loop + OpenVINO Baseline + Dataset Pipeline
+

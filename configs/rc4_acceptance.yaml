@@ -1,0 +1,21 @@
+acceptance:
+  core_required:
+    - compile
+    - rc4_mock_headless
+    - rc4_real_headless
+    - rc4_record_mock
+  optional:
+    - h30_real_probe
+    - g60_real_probe
+    - voice_protocol
+  accepted_status:
+    - PASS
+    - PASS_WITH_IMU_LOST
+    - PASS_WITH_GPS_NO_FIX
+    - PASS_WITH_NAV_LOST
+  fail_core:
+    - three_camera_failure
+    - lidar_failure
+    - int8_and_fp_model_failure
+    - main_loop_crash
+    - recording_failure

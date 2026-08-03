@@ -1,0 +1,16 @@
+current_status: COCO_BASELINE_TEACHER
+custom_training_status: NOT_YET
+manual_label_policy: small human review still recommended for high-quality custom classes
+pipeline:
+  - capture raw sessions
+  - auto pseudo-label with teacher model
+  - filter pseudo labels by confidence, temporal consistency, and LiDAR consistency
+  - build YOLO pseudo dataset
+  - train on GPU PC only if dependencies and compute are available
+  - export OpenVINO IR
+  - optionally run NNCF INT8 PTQ
+limitations:
+  - pseudo labels are not ground truth
+  - no-label evaluation cannot compute real precision or recall
+  - opening_door, e_bike, scooter require dedicated data and review
+

@@ -1,0 +1,26 @@
+stage: RC3_IMU
+hardware:
+  front_main: /dev/video0
+  rear_left: /dev/video2
+  rear_right: /dev/video4
+  lidar: /dev/ttyUSB0
+  lidar_baud: 230400
+  esp32_imu: auto
+  voice_usb: probe_only
+camera:
+  fourcc: MJPG
+  width: 1280
+  height: 720
+  fps: 30
+openvino:
+  device: NPU
+  auto_fallback_cpu: true
+  int8_model: models/yolov8n_openvino_int8_rc2/yolov8n_int8.xml
+  fp_model: models/yolov8n_openvino_model/yolov8n.xml
+imu:
+  enabled: true
+  port: auto
+  baud: 115200
+voice:
+  probe: true
+  protocol: unknown

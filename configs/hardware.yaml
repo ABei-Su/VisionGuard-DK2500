@@ -1,0 +1,194 @@
+global:
+  mode: mock
+  log_level: INFO
+  loop_hz: 20
+  enable_hud: true
+  enable_yolo: true
+  enable_recording: false
+cameras:
+  front_main:
+    enabled: true
+    mode: real
+    device: /dev/video4
+    logical_name: front_main
+    width: 640
+    height: 480
+    fps: 30
+    fourcc: MJPG
+    mock_video_path: ''
+  rear_left:
+    enabled: true
+    mode: real
+    device: /dev/video0
+    logical_name: rear_left
+    width: 640
+    height: 480
+    fps: 30
+    fourcc: MJPG
+    mock_video_path: ''
+  rear_right:
+    enabled: true
+    mode: real
+    device: /dev/video2
+    logical_name: rear_right
+    width: 640
+    height: 480
+    fps: 30
+    fourcc: MJPG
+    mock_video_path: ''
+imu:
+  enabled: true
+  mode: mock
+  interface: i2c
+  i2c_bus: 0
+  address_primary: 75
+  address_fallback: 74
+  update_hz: 50
+tof:
+  enabled: true
+  mode: mock
+  port: /dev/ttyUSB_tof
+  baudrate: 921600
+  update_hz: 20
+  warning_distance_m: 2.0
+  danger_distance_m: 1.0
+  bytesize: 8
+  parity: N
+  stopbits: 1
+  timeout_s: 0.05
+  frame_header: 165
+  legacy: true
+  optional: true
+radar:
+  enabled: true
+  mode: mock
+  port: /dev/ttyUSB_radar
+  baudrate: 256000
+  update_hz: 10
+  bytesize: 8
+  parity: N
+  stopbits: 1
+  timeout_s: 0.05
+  legacy: true
+  optional: true
+voice:
+  enabled: true
+  mode: mock
+  interface: uart
+  port: /dev/ttyUSB_voice
+  baudrate: 115200
+  timeout_s: 0.02
+  keyboard_input: true
+  mock_random_commands: false
+  commands:
+  - none
+  - stop
+  - left
+  - right
+  - rear
+  - quiet
+  - demo
+  - start
+  - rear_view
+  - warning_ack
+  interface_options:
+  - usb
+  - uart
+  - i2c
+  - i2s
+yolo:
+  enabled: true
+  mode: real
+  model: models/yolov8n_openvino_model/yolov8n.xml
+  device: CPU
+  conf: 0.25
+  input_size: 640
+  camera: front_main
+  iou_threshold: 0.45
+  allowed_classes:
+  - person
+  - bicycle
+  - car
+  - motorcycle
+  - bus
+  - truck
+  - traffic light
+  - stop sign
+  mock_classes:
+  - person
+  - bicycle
+  - motorcycle
+  - car
+fusion:
+  enabled: true
+  ttc_warning_s: 3.0
+  ttc_danger_s: 1.5
+  smoothing_alpha: 0.35
+  yolo_near_distance_m: 4.0
+legacy_fusion:
+  enabled: false
+  allow_mock_risk: false
+hud:
+  enabled: true
+  width: 1280
+  height: 720
+  fullscreen: false
+  show_fps: true
+  mock_background: true
+  window_name: VisionGuard HUD
+lidar:
+  enabled: true
+  mode: mock
+  type: tmini_plus
+  port: /dev/ttyUSB0
+  baud: 230400
+  scan_hz: 10
+  angle_offset_deg: 0
+  front_sector_deg:
+  - -30
+  - 30
+  left_sector_deg:
+  - 75
+  - 135
+  right_sector_deg:
+  - 225
+  - 315
+  rear_sector_deg:
+  - 150
+  - 210
+  danger_distance_m: 1.0
+  warning_distance_m: 2.0
+  notice_distance_m: 3.5
+  max_distance_m: 12.0
+  min_quality: null
+  smoothing_alpha: 0.35
+  history_size: 5
+  front_left_sector_deg:
+  - 30
+  - 75
+  rear_left_sector_deg:
+  - 135
+  - 180
+  rear_right_sector_deg:
+  - 180
+  - 225
+  front_right_sector_deg:
+  - 315
+  - 30
+alert:
+  enabled: true
+  mode: mock
+  left_motor_pin: null
+  right_motor_pin: null
+  buzzer_pin: null
+  led_pin: null
+  pwm_enabled: false
+  patterns:
+    notice: short
+    warning: pulse
+    danger: continuous
+    rear_left: left_pulse
+    rear_right: right_pulse
+    front: both_pulse
+  buzzer_cooldown_s: 1.5
+  default_repeat_hz: 2.0

@@ -1,0 +1,23 @@
+stage: RC4_USB_NAV
+hardware:
+  front_main: /dev/video0
+  rear_left: /dev/video2
+  rear_right: /dev/video4
+  lidar: /dev/ttyUSB0
+  lidar_baud: 230400
+  imu: H30 MINI USB auto
+  gps: G60 USB auto
+  voice: probe_only
+openvino:
+  device: NPU
+  prefer_int8: true
+  int8_model: models/yolov8n_openvino_int8_rc2/yolov8n_int8.xml
+camera:
+  fourcc: MJPG
+  width: 1280
+  height: 720
+  fps: 30
+fallback:
+  imu_missing: continue
+  gps_missing: continue
+  voice_unknown: continue

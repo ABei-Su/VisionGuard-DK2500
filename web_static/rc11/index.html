@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VisionGuard RC11 Dashboard</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="nav">
+      <div class="brand">
+        <span class="mark"></span>
+        <div>
+          <strong>VisionGuard</strong>
+          <small>RC11 Console</small>
+        </div>
+      </div>
+      <a href="#overview">Overview</a>
+      <a href="#cameras">Cameras</a>
+      <a href="#safety">Safety</a>
+      <a href="#lidar">LiDAR</a>
+      <a href="#pose">Pose</a>
+      <a href="#gnss">GNSS</a>
+      <a href="#yolo">YOLO</a>
+      <a href="#health">Health</a>
+      <a href="#readiness">Readiness</a>
+      <a href="#voice">Voice</a>
+      <a href="#truth">Truthfulness</a>
+    </aside>
+
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Productized Urban Facility Inspection Console</p>
+          <h1>VisionGuard RC11</h1>
+          <p class="sub">Blue-black live dashboard · display-only operations · alerts off · no STM32 control</p>
+        </div>
+        <div class="hero-pills">
+          <span class="pill live" id="modePill">LIVE</span>
+          <span class="pill off">ALERTS OFF</span>
+          <span class="time" id="clock">--:--:--</span>
+        </div>
+      </section>
+
+      <section id="overview" class="grid overview">
+        <article class="card risk-card">
+          <span class="label">FINAL RISK</span>
+          <strong id="finalRisk">UNKNOWN</strong>
+          <small id="finalScore">score n/a</small>
+          <div class="chips" id="riskSources"></div>
+        </article>
+        <article class="card metric"><span class="label">BASE RISK</span><strong id="baseRisk">UNKNOWN</strong><small id="baseScore">score n/a</small></article>
+        <article class="card metric"><span class="label">LiDAR</span><strong id="lidarNearest">n/a</strong><small id="lidarStatus">status</small></article>
+        <article class="card metric"><span class="label">H30 Pose</span><strong id="poseMetric">n/a</strong><small>yaw display only</small></article>
+        <article class="card metric"><span class="label">G60 GNSS</span><strong id="gnssStatus">NO_FIX</strong><small>no-fix no risk</small></article>
+        <article class="card metric"><span class="label">YOLO</span><strong id="yoloDevice">AUTO</strong><small id="yoloPerf">fps n/a</small></article>
+      </section>
+
+      <section id="cameras" class="grid cameras">
+        <article class="card camera big"><span class="label">FRONT_MAIN</span><img id="frontFrame" alt=""><div class="placeholder">NO LIVE FRAME</div><small id="frontMeta"></small></article>
+        <article class="card camera"><span class="label">REAR_LEFT</span><img id="leftFrame" alt=""><div class="placeholder">NO LIVE FRAME</div><small id="leftMeta"></small></article>
+        <article class="card camera"><span class="label">REAR_RIGHT</span><img id="rightFrame" alt=""><div class="placeholder">NO LIVE FRAME</div><small id="rightMeta"></small></article>
+        <article class="card"><span class="label">YOLO Runtime</span><div class="line" id="yoloLine">OFF · intentional</div><div class="line warn">Accuracy not verified</div></article>
+      </section>
+
+      <section class="grid instruments">
+        <article id="safety" class="card wide"><span class="label">Safety Flow</span><div class="flow"><b>Sensors</b><i></i><b>Perception</b><i></i><b>Context</b><i></i><b>Fusion</b><i></i><b>Final</b></div><div class="chips"><span>G60_NO_FIX_NO_RISK</span><span>H30_YAW_DISPLAY_ONLY</span><span>G60_COURSE_DISPLAY_ONLY</span><span>ALERTS_OFF</span></div></article>
+        <article id="lidar" class="card"><span class="label">LiDAR Radar</span><canvas id="radarCanvas" width="420" height="300"></canvas><div class="line" id="lidarLine"></div></article>
+        <article id="pose" class="card"><span class="label">H30 Attitude</span><canvas id="attitudeCanvas" width="420" height="300"></canvas><div class="line" id="poseLine"></div></article>
+        <article id="gnss" class="card"><span class="label">GNSS Waiting Panel</span><canvas id="gnssCanvas" width="420" height="300"></canvas><div class="line" id="gnssLine"></div></article>
+      </section>
+
+      <section class="grid details">
+        <article id="yolo" class="card"><span class="label">YOLO Details</span><div id="yoloDetails" class="kv"></div></article>
+        <article id="health" class="card"><span class="label">Health Grid</span><div id="healthGrid" class="health-grid"></div></article>
+        <article id="readiness" class="card"><span class="label">Readiness</span><div id="readinessGrid" class="truth-grid"></div></article>
+        <article id="voice" class="card"><span class="label">Voice USB Read-only</span><div id="voiceGrid" class="truth-grid"></div></article>
+      </section>
+
+      <section id="truth" class="truth-strip">
+        <span>Outdoor G60: NOT VERIFIED</span>
+        <span>Outdoor LiDAR: NOT VERIFIED</span>
+        <span>Manual GT: NO</span>
+        <span>Custom model: NO</span>
+        <span>mAP/precision/recall: NOT VERIFIED</span>
+        <span>STM32: NOT CONNECTED</span>
+        <span>Voice protocol: UNKNOWN</span>
+      </section>
+    </main>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

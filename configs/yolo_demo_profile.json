@@ -1,0 +1,50 @@
+{
+  "runtime": "OpenVINO",
+  "preferred_device": "NPU",
+  "model_path": "models/yolov8n_openvino_model/yolov8n.xml",
+  "onnx_model_path": "models/yolov8n.onnx",
+  "confidence_threshold": 0.2,
+  "class_filter": [
+    "person",
+    "car",
+    "truck",
+    "bus",
+    "bicycle",
+    "motorcycle",
+    "traffic light",
+    "stop sign"
+  ],
+  "benchmark": {
+    "enabled": true,
+    "seconds": 20
+  },
+  "demo_replay": {
+    "enabled": true,
+    "source": "local demo/replay frames when available"
+  },
+  "open_data": {
+    "download_default": false,
+    "requires_explicit_download_open_data": true
+  },
+  "truthfulness": {
+    "map_claimed": false,
+    "precision_recall_claimed": false,
+    "custom_training_claimed": false
+  },
+  "yolo_runtime": {
+    "target_infer_fps": 5,
+    "max_detection_age_ms": 1000,
+    "skip_if_busy": true,
+    "confidence_threshold": 0.2,
+    "nms_iou": 0.45,
+    "input_size": 640,
+    "prefer_device": "NPU"
+  },
+  "vehicle_demo": {
+    "enabled": true,
+    "local_image_glob": "assets/yolo_demo/vehicle_demo_*.jpg",
+    "default_image": "assets/yolo_demo/car_demo.jpg",
+    "download_default": false,
+    "truthfulness": "local demo image only; not live camera evidence"
+  }
+}

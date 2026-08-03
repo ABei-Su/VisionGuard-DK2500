@@ -1,0 +1,13 @@
+acceptance:
+  compile: required
+  openvino_npu_visible: required
+  npu_benchmark: required
+  three_cameras: required
+  lidar: required
+  rc1_headless: required
+  recording: required
+  custom_model_trained: false
+  coco_baseline_teacher: true
+  pseudo_pipeline_ready: true
+  no_label_evaluation_limitation_documented: true
+

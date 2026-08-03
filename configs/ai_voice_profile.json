@@ -1,0 +1,70 @@
+{
+  "module": "Hiwonder WonderEcho AI Voice Module",
+  "chip": "CI1302",
+  "enabled": true,
+  "current_connection": "usb",
+  "initial_mode": "usb_read_only_probe",
+  "usb": {
+    "candidate_by_id_patterns": [
+      "usb-1a86_USB_Serial-if00-port0",
+      "USB_Serial",
+      "1a86",
+      "CH340"
+    ],
+    "candidate_ports": [],
+    "baud_candidates": [115200, 9600, 57600, 38400, 19200, 4800],
+    "read_only": true,
+    "write_commands_enabled": false,
+    "probe_seconds_per_baud": 8,
+    "expect_possible_formats": [
+      "AA55_TYPE_ID_FB",
+      "single_byte_id",
+      "ascii_text",
+      "unknown_binary"
+    ]
+  },
+  "iic_reference": {
+    "external_protocol_confirmed_by_docs": true,
+    "default_addr": "0x34",
+    "alternative_addr": "0x33",
+    "result_register": "0x64",
+    "result_length": 1,
+    "speak_register": "0x6E",
+    "address_change_register": "0x03",
+    "read_only_only": true
+  },
+  "safety": {
+    "read_only": true,
+    "commands_sent": false,
+    "control_enabled": false,
+    "allow_usb_write": false,
+    "allow_iic_read_result_register": true,
+    "allow_iic_write_speak_register": false,
+    "allow_iic_write_address_change": false,
+    "direct_alerts": false,
+    "direct_nano_arduino_control": false,
+    "dangerous_actions_require_confirmation": true
+  },
+  "keywords": {
+    "0x09": {"keyword": "停止/停下", "action": "pause_demo", "safety": "SAFE_UI", "initial_enable": true},
+    "0x62": {"keyword": "开启人脸识别", "action": "page_yolo_openvino", "safety": "SAFE_UI", "initial_enable": true},
+    "0x63": {"keyword": "开启标签识别", "action": "page_yolo_openvino", "safety": "SAFE_UI", "initial_enable": true},
+    "0x65": {"keyword": "开启颜色识别", "action": "page_yolo_openvino", "safety": "SAFE_UI", "initial_enable": true},
+    "0x01": {"keyword": "前进", "action": "log_only_motion_command", "safety": "RISKY_MOTION", "initial_enable": false},
+    "0x02": {"keyword": "后退", "action": "log_only_motion_command", "safety": "RISKY_MOTION", "initial_enable": false},
+    "0x03": {"keyword": "左转", "action": "log_only_motion_command", "safety": "RISKY_MOTION", "initial_enable": false},
+    "0x04": {"keyword": "右转", "action": "log_only_motion_command", "safety": "RISKY_MOTION", "initial_enable": false},
+    "0x12": {"keyword": "开灯/打开灯", "action": "log_only_output_command", "safety": "RISKY_OUTPUT", "initial_enable": false},
+    "0x13": {"keyword": "关灯/关闭灯", "action": "log_only_output_command", "safety": "RISKY_OUTPUT", "initial_enable": false},
+    "0x66": {"keyword": "开启巡线功能", "action": "log_only_control_command", "safety": "RISKY_CONTROL", "initial_enable": false},
+    "0x68": {"keyword": "开启避障功能", "action": "log_only_control_command", "safety": "RISKY_CONTROL", "initial_enable": false}
+  },
+  "truthfulness": {
+    "usb_light_means_power_only": true,
+    "type_c_uart_runtime_output_confirmed": false,
+    "uart_frame_protocol_confirmed": false,
+    "iic_protocol_confirmed_by_docs": true,
+    "iic_protocol_confirmed_after_successful_read": false,
+    "do_not_claim_voice_control_loop_until_enabled": true
+  }
+}

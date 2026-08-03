@@ -1,0 +1,8 @@
+report:
+  final_summary: docs/RC1_FINAL_SUMMARY_FOR_INTEL_CUP.md
+  acceptance_report: docs/RC1_ACCEPTANCE_REPORT.md
+  release_package_prefix: visionguard_rc1_release
+  required_truthfulness:
+    custom_model_trained: "NO"
+    ground_truth_precision_recall: "NOT AVAILABLE"
+    current_model: "COCO BASELINE TEACHER"

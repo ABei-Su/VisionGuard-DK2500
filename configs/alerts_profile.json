@@ -1,0 +1,25 @@
+{
+  "alerts": {
+    "enabled": true,
+    "requires_manual_arm": true,
+    "hardware_output": true,
+    "software_output": true,
+    "no_nano_control": true,
+    "no_voice_commands": true,
+    "rate_limit_sec": 2.0,
+    "hardware_device_path": null,
+    "levels": {
+      "OK": {
+        "hardware": false
+      },
+      "WARNING": {
+        "hardware": true,
+        "pattern": "short"
+      },
+      "DANGER": {
+        "hardware": true,
+        "pattern": "triple"
+      }
+    }
+  }
+}
