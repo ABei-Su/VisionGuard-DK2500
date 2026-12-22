@@ -25,3 +25,16 @@ def test_hardware_check_scripts_import() -> None:
     for rel in SCRIPTS:
         module = _load_script(rel)
         assert hasattr(module, "main")
+
+
+def test_missing_platform_modules_fail_before_hardware_access(monkeypatch, capsys):
+    for dependency, script in [
+        ("grp", "scripts/check_next_hardware_ready.py"),
+        ("resource", "scripts/visionguard_rc9_stability_test.py"),
+    ]:
+        with monkeypatch.context() as context:
+            context.setitem(sys.modules, dependency, None)
+            module = _load_script(script)
+            context.setattr(sys, "argv", [script])
+            assert module.main() == 1
+            assert dependency in capsys.readouterr().err

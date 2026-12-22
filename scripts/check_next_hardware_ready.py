@@ -2,11 +2,17 @@
 from __future__ import annotations
 
 import glob
-import grp
 import importlib.util
 import os
 import sys
 from pathlib import Path
+
+try:
+    import grp
+except ModuleNotFoundError as exc:
+    if exc.name != "grp":
+        raise
+    grp = None
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
@@ -34,6 +40,9 @@ class Reporter:
 
 
 def main() -> int:
+    if grp is None:
+        print("This hardware check requires the grp module. Run it on the Linux target.", file=sys.stderr)
+        return 1
     reporter = Reporter()
     print("VisionGuard next hardware readiness check")
     try:

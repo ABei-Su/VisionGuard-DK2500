@@ -4,11 +4,17 @@ from __future__ import annotations
 import argparse
 import json
 import os
-import resource
 import sys
 import time
 from pathlib import Path
 from types import SimpleNamespace
+
+try:
+    import resource
+except ModuleNotFoundError as exc:
+    if exc.name != "resource":
+        raise
+    resource = None
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
@@ -22,6 +28,9 @@ DEFAULT_G60_PORT = "/dev/serial/by-id/usb-1a86_USB_Single_Serial_5A9B010507-if00
 
 def main() -> int:
     args = parse_args()
+    if resource is None:
+        print("This hardware check requires the resource module. Run it on the Linux target.", file=sys.stderr)
+        return 1
     seconds = args.seconds if args.seconds > 0 else args.minutes * 60.0
     stamp = time.strftime("%Y%m%d_%H%M%S")
     reports = ROOT / "reports" / "rc9"
