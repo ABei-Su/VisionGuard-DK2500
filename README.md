@@ -1,6 +1,10 @@
-# VisionGuard RC12 Helmet-Mounted
+![VisionGuard · DK-2500   /   RC12](.github/overview.svg)
 
-VisionGuard 是面向 2026 年英特尔杯嵌入式 AI 专题赛开发的多传感器城市设施巡检与安全预警原型。系统运行于 Intel DK-2500，将三路 USB 摄像头、二维 LiDAR、H30 姿态模块、G60 GNSS、YOLO/OpenVINO 推理、本地 Product Console 和 Web Dashboard 汇总到同一套可追溯状态模型中。
+# VisionGuard · 头戴式城市设施巡检与预警原型
+
+在 Intel DK-2500 上汇集三路相机、激光雷达、姿态和定位数据，用 OpenVINO 运行视觉推理，并在本地控制台和网页查看状态。
+
+**[硬件接入](docs/hardware_bringup_checklist.md)　 · 　[模型准备](models/README.md)　 · 　[NPU 测试](docs/NPU_DEPLOYMENT_AND_BENCHMARK.md)**
 
 本仓库公开 2026 年 VisionGuard 的程序源码、配置、测试、Web 前端、固件样例和工程文档。运行日志、现场影像、数据集、历史快照、打包产物、第三方模型权重及来源不明的演示图片不随源码发布。
 
@@ -48,6 +52,8 @@ models/             模型获取说明；模型权重不发布
 
 ## 安装
 
+请在 Linux 环境运行硬件检查和测试。设备就绪检查依赖 `grp`，RC9 稳定性测试依赖 `resource`。
+
 推荐 Ubuntu 24.04 和 Python 3.12：
 
 ```bash
@@ -66,6 +72,8 @@ OpenVINO 与 NPU 驱动是否可用取决于 DK-2500 系统环境。先运行：
 python scripts/check_openvino_env.py
 python scripts/list_cameras.py --max-index 8
 ```
+
+摄像头枚举失败时，先按[硬件接入清单](docs/hardware_bringup_checklist.md)单独排查相机。已能取图但推理设备不可用时，查阅 [NPU 部署与基准测试](docs/NPU_DEPLOYMENT_AND_BENCHMARK.md)。接线前核对[连接指南](docs/visionguard_full_hardware_connection_guide.md)与实际板卡版本。
 
 ## 模型准备
 

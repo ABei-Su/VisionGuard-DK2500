@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 232" role="img" aria-label="VisionGuard">
+<title>VisionGuard</title>
+<style>:root{--bg:#0c1928;--ink:#f5f8fc;--accent:#6CD8FF}
+.bg,.face{fill:var(--bg,#0c1928)} .accent,.solid{fill:var(--accent,#6CD8FF)} .line{stroke:var(--accent,#6CD8FF)} .title{fill:var(--ink,#f5f8fc)}</style>
+<defs><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" class="accent" opacity=".23"/></pattern></defs>
+<rect width="1100" height="232" rx="20" class="bg"/>
+<rect x="610" y="12" width="472" height="208" fill="url(#grid)"/>
+<g font-family="Arial, sans-serif"><rect x="49" y="43" width="26" height="4" class="accent"/>
+<text x="90" y="51" class="accent" font-size="16" font-weight="bold" letter-spacing="3">EDGE INTELLIGENCE</text>
+<text x="46" y="135" class="title" font-weight="bold" font-size="68" letter-spacing="-2">VisionGuard</text>
+<text x="50" y="188" class="accent" font-family="Consolas,monospace" font-size="21" letter-spacing="1.5">DK-2500   /   RC12</text></g>
+<g transform="translate(847 116)" fill="none" class="line" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"><circle cx="0" cy="0" r="28" /><circle cx="0" cy="0" r="56" /><circle cx="0" cy="0" r="79" /><path d="M-136 -26V-67H-91M136 -26V-67H91M-136 26V67H-91M136 26V67H91M0 0L112 -52M-99 0H-57M57 0H99" /><circle cx="53" cy="-25" r="6" class="solid"/><circle cx="-37" cy="44" r="6" class="solid"/><circle cx="-20" cy="-14" r="6" class="solid"/></g></svg>
